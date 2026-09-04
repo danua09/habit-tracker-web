@@ -1,6 +1,20 @@
 // Логирующее middleware.
-// Выводит в консоль HTTP-метод, URL и время запроса, а также
-// измеряет длительность обработки запроса (в миллисекундах).
+// Записывает HTTP-метод, URL, время запроса и длительность обработки
+// одновременно в консоль и в файл logs/access.log.
+
+const fs = require('fs');
+const path = require('path');
+
+// Папка logs создаётся при первом запуске автоматически.
+const LOG_DIR = path.join(__dirname, '..', 'logs');
+const LOG_FILE = path.join(LOG_DIR, 'access.log');
+
+if (!fs.existsSync(LOG_DIR)) {
+  fs.mkdirSync(LOG_DIR, { recursive: true });
+}
+
+// Поток записи: флаг 'a' - дозапись без затирания предыдущих строк.
+const logStream = fs.createWriteStream(LOG_FILE, { flags: 'a' });
 
 function logger(req, res, next) {
   const start = Date.now();
@@ -9,9 +23,9 @@ function logger(req, res, next) {
   // Событие 'finish' наступает, когда ответ полностью отправлен клиенту.
   res.on('finish', () => {
     const duration = Date.now() - start;
-    console.log(
-      `[${time}] ${req.method} ${req.originalUrl} -> ${res.statusCode} (${duration} мс)`
-    );
+    const line = `[${time}] ${req.method} ${req.originalUrl} -> ${res.statusCode} (${duration} мс)\n`;
+    console.log(line.trimEnd());  // Вывод в консоль.
+    logStream.write(line);        // Запись в файл logs/access.log.
   });
 
   next(); // Передаём управление следующему middleware.
