@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+
+  <h1>Мои привычки</h1>
+
+  <!-- Фильтр по категории: форма отправляет query-параметр ?category= -->
+  <form class="filter" method="GET" action="/">
+    <label for="category">Категория:</label>
+    <select name="category" id="category" onchange="this.form.submit()">
+      <option value="">Все</option>
+      <% categories.forEach(function (cat) { %>
+        <option value="<%= cat %>" <%= activeCategory === cat ? 'selected' : '' %>>
+          <%= cat %>
+        </option>
+      <% }); %>
+    </select>
+    <noscript><button type="submit">Применить</button></noscript>
+  </form>
+
+  <!-- Условный оператор: если список пуст -->
+  <% if (habits.length === 0) { %>
+    <p class="empty">Привычек пока нет. <a href="/add">Добавьте первую</a>.</p>
+  <% } else { %>
+    <!-- Цикл вывода массива объектов в виде карточек -->
+    <div class="cards">
+      <% habits.forEach(function (habit) { %>
+        <article class="card priority-<%= habit.priority %>">
+          <h2><a href="/item/<%= habit.id %>"><%= habit.title %></a></h2>
+          <p class="meta">
+            <span class="tag"><%= habit.category %></span>
+            <span class="tag"><%= habit.frequency === 'daily' ? 'ежедневно' : 'еженедельно' %></span>
+          </p>
+          <p><%= habit.description %></p>
+          <p class="progress-line">
+            Прогресс: <%= habit.completedDays %> из <%= habit.targetDays %> дней
+          </p>
+        </article>
+      <% }); %>
+    </div>
+  <% } %>
+
+<%- include('partials/footer') %>

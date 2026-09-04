@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+
+  <div class="error-page">
+    <h1>500</h1>
+    <h2>Внутренняя ошибка сервера</h2>
+    <p>При обработке запроса произошла ошибка.</p>
+    <% if (message) { %>
+      <p class="error"><%= message %></p>
+    <% } %>
+    <a class="btn" href="/">На главную</a>
+  </div>
+
+<%- include('partials/footer') %>

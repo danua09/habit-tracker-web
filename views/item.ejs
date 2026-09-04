@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+
+  <p><a href="/" class="back">&larr; К списку</a></p>
+
+  <article class="detail priority-<%= habit.priority %>">
+    <h1><%= habit.title %></h1>
+
+    <p class="meta">
+      <span class="tag"><%= habit.category %></span>
+      <span class="tag">
+        <%= habit.frequency === 'daily' ? 'ежедневно' : 'еженедельно' %>
+      </span>
+      <span class="tag">приоритет:
+        <%
+          // Пример использования условных операторов в EJS.
+          let label = 'средний';
+          if (habit.priority === 'high') { label = 'высокий'; }
+          else if (habit.priority === 'low') { label = 'низкий'; }
+        %>
+        <%= label %>
+      </span>
+    </p>
+
+    <p class="description"><%= habit.description %></p>
+
+    <!-- Прогресс-бар выполнения цели -->
+    <div class="progress">
+      <div class="progress-bar" style="width: <%= progress %>%;">
+        <%= progress %>%
+      </div>
+    </div>
+    <p class="progress-line">
+      Выполнено <%= habit.completedDays %> из <%= habit.targetDays %> дней.
+    </p>
+
+    <p class="created">
+      Создано: <%= habit.createdAt.toLocaleDateString('ru-RU') %>
+    </p>
+  </article>
+
+<%- include('partials/footer') %>

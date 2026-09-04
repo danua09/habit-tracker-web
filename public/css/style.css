@@ -1,0 +1,131 @@
+/* Стили приложения "Трекер привычек" */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f6f9;
+  color: #2c3e50;
+  line-height: 1.5;
+}
+
+/* Верхняя панель */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background: #34495e;
+  color: #fff;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.brand a { color: #fff; font-size: 20px; font-weight: 700; text-decoration: none; }
+.menu a { color: #ecf0f1; margin-left: 18px; text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
+
+.badge { padding: 4px 10px; border-radius: 12px; font-size: 13px; }
+.badge-on { background: #27ae60; color: #fff; }
+.badge-off { background: #7f8c8d; color: #fff; }
+
+.container { max-width: 900px; margin: 26px auto; padding: 0 18px; }
+
+h1 { margin-bottom: 16px; }
+
+/* Фильтр */
+.filter { margin-bottom: 20px; }
+.filter select { padding: 6px 10px; border: 1px solid #ccc; border-radius: 6px; }
+
+/* Карточки списка */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  border-left: 5px solid #bdc3c7;
+}
+.card h2 { font-size: 18px; margin-bottom: 8px; }
+.card h2 a { color: #2c3e50; text-decoration: none; }
+.card h2 a:hover { color: #2980b9; }
+
+.priority-high { border-left-color: #e74c3c; }
+.priority-medium { border-left-color: #f39c12; }
+.priority-low { border-left-color: #27ae60; }
+
+.meta { margin: 8px 0; }
+.tag {
+  display: inline-block;
+  background: #ecf0f1;
+  color: #555;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-right: 6px;
+}
+.progress-line { color: #7f8c8d; font-size: 14px; margin-top: 8px; }
+
+/* Детальная страница */
+.detail {
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  border-left: 6px solid #bdc3c7;
+}
+.detail .description { margin: 14px 0; }
+.back { color: #2980b9; text-decoration: none; }
+
+.progress {
+  background: #ecf0f1;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 26px;
+  margin: 14px 0 6px;
+}
+.progress-bar {
+  background: #27ae60;
+  color: #fff;
+  text-align: center;
+  line-height: 26px;
+  font-size: 13px;
+  min-width: 28px;
+}
+.created { color: #95a5a6; font-size: 13px; margin-top: 10px; }
+
+/* Форма */
+.form { background: #fff; padding: 22px; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); max-width: 520px; }
+.form label { display: block; margin: 12px 0 4px; font-weight: 600; }
+.form input, .form textarea, .form select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+button, .btn {
+  display: inline-block;
+  margin-top: 16px;
+  background: #2980b9;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: none;
+}
+button:hover, .btn:hover { background: #216a94; }
+
+.error { color: #c0392b; background: #fdecea; padding: 8px 12px; border-radius: 6px; margin-bottom: 10px; }
+.hint { color: #8a6d3b; background: #fcf8e3; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; }
+.empty { color: #7f8c8d; }
+code { background: #ecf0f1; padding: 2px 6px; border-radius: 4px; }
+
+/* Страницы ошибок и входа */
+.error-page, .login { text-align: center; background: #fff; padding: 40px; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.error-page h1 { font-size: 72px; color: #e74c3c; }
+.error-page h2 { margin-bottom: 12px; }
+
+/* Подвал */
+.footer { text-align: center; color: #95a5a6; font-size: 13px; padding: 24px; }

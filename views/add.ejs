@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+
+  <h1>Добавить привычку</h1>
+
+  <!-- Вывод ошибки валидации, если она была передана из контроллера -->
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+
+  <% if (!user.isAuthenticated) { %>
+    <p class="hint">
+      Внимание: добавление доступно только авторизованным пользователям.
+      Откройте сайт с параметром <code>?auth=1</code>, иначе форма перенаправит на вход.
+    </p>
+  <% } %>
+
+  <form class="form" method="POST" action="/add<%= user.isAuthenticated ? '?auth=1' : '' %>">
+    <label for="title">Название *</label>
+    <input type="text" id="title" name="title" value="<%= values.title || '' %>" required>
+
+    <label for="description">Описание</label>
+    <textarea id="description" name="description" rows="3"><%= values.description || '' %></textarea>
+
+    <label for="category">Категория</label>
+    <input type="text" id="category" name="category" value="<%= values.category || '' %>" placeholder="Например: Здоровье">
+
+    <label for="frequency">Периодичность</label>
+    <select id="frequency" name="frequency">
+      <option value="daily" <%= values.frequency === 'daily' ? 'selected' : '' %>>Ежедневно</option>
+      <option value="weekly" <%= values.frequency === 'weekly' ? 'selected' : '' %>>Еженедельно</option>
+    </select>
+
+    <label for="targetDays">Цель (дней)</label>
+    <input type="number" id="targetDays" name="targetDays" min="1" value="<%= values.targetDays || 30 %>">
+
+    <label for="priority">Приоритет</label>
+    <select id="priority" name="priority">
+      <option value="low" <%= values.priority === 'low' ? 'selected' : '' %>>Низкий</option>
+      <option value="medium" <%= values.priority === 'medium' ? 'selected' : '' %>>Средний</option>
+      <option value="high" <%= values.priority === 'high' ? 'selected' : '' %>>Высокий</option>
+    </select>
+
+    <button type="submit">Сохранить</button>
+  </form>
+
+<%- include('partials/footer') %>

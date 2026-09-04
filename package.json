@@ -1,0 +1,26 @@
+{
+  "name": "habit-tracker-web",
+  "version": "1.0.0",
+  "description": "Практическое занятие №1 - Middleware и шаблонизаторы (EJS). Трекер привычек.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "express",
+    "ejs",
+    "middleware",
+    "habit-tracker"
+  ],
+  "author": "Конча Д.В., гр. 320604",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
