@@ -36,6 +36,10 @@
     <p class="created">
       Создано: <%= habit.createdAt.toLocaleDateString('ru-RU') %>
     </p>
+
+    <form method="POST" action="/item/<%= habit.id %>/delete" style="margin-top: 16px;">
+      <button type="submit" class="btn-delete">Удалить привычку</button>
+    </form>
   </article>
 
 <%- include('partials/footer') %>

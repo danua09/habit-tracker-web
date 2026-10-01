@@ -2,9 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "habit-tracker-web",
-      "runtimeExecutable": "node",
-      "runtimeArgs": ["server.js"],
+      "name": "habit-tracker",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
       "port": 3000
     }
   ]

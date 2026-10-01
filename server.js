@@ -22,19 +22,22 @@ app.set('views', path.join(__dirname, 'views'));
 // 1. Отдача статических файлов (CSS) - до маршрутов.
 app.use(express.static(path.join(__dirname, 'public')));
 
-// 2. Парсинг данных HTML-форм (application/x-www-form-urlencoded).
+// 2. Парсинг JSON-тела запроса (для API-запросов).
+app.use(express.json());
+
+// 3. Парсинг данных HTML-форм (application/x-www-form-urlencoded).
 app.use(express.urlencoded({ extended: true }));
 
-// 3. Логирование каждого запроса.
+// 4. Логирование каждого запроса.
 app.use(logger);
 
-// 4. Собственный заголовок ответа для всех запросов.
+// 5. Собственный заголовок ответа для всех запросов.
 app.use((req, res, next) => {
   res.setHeader('X-Powered-By', 'Habit-Tracker/1.0');
   next();
 });
 
-// 5. Имитация авторизации (?auth=1). Прокидывает req.user и res.locals.user.
+// 6. Имитация авторизации (?auth=1). Прокидывает req.user и res.locals.user.
 app.use(auth);
 
 // --- Маршруты ---

@@ -3,20 +3,21 @@
 const express = require('express');
 const router = express.Router();
 const habitController = require('../controllers/habitController');
-const { requireAuth } = require('../middleware/auth');
 
 // Главная страница - список привычек.
 router.get('/', habitController.list);
 
-// Форма добавления. Маршрут /add должен идти ДО /item/:id и /:id,
+// Форма добавления. Маршрут /add должен идти ДО /item/:id,
 // иначе Express может воспринять "add" как параметр.
 router.get('/add', habitController.addForm);
 
-// Добавление новой привычки. Доступно только авторизованным
-// пользователям - демонстрация middleware для конкретного маршрута.
-router.post('/add', requireAuth, habitController.create);
+// Добавление новой привычки (доступно всем пользователям).
+router.post('/add', habitController.create);
 
 // Детальная страница по идентификатору.
 router.get('/item/:id', habitController.detail);
+
+// Удаление привычки по идентификатору.
+router.post('/item/:id/delete', habitController.remove);
 
 module.exports = router;

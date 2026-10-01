@@ -84,7 +84,18 @@ function create(req, res) {
 
   habits.push(habit);
 
-  res.redirect('/'); // После добавления возвращаемся к списку.
+  res.redirect('/');
 }
 
-module.exports = { list, detail, addForm, create };
+function remove(req, res) {
+  const id = parseInt(req.params.id, 10);
+  const idx = habits.findIndex((h) => h.id === id);
+
+  if (idx !== -1) {
+    habits.splice(idx, 1);
+  }
+
+  res.redirect('/');
+}
+
+module.exports = { list, detail, addForm, create, remove };

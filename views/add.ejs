@@ -2,19 +2,11 @@
 
   <h1>Добавить привычку</h1>
 
-  <!-- Вывод ошибки валидации, если она была передана из контроллера -->
   <% if (error) { %>
     <p class="error"><%= error %></p>
   <% } %>
 
-  <% if (!user.isAuthenticated) { %>
-    <p class="hint">
-      Внимание: добавление доступно только авторизованным пользователям.
-      Откройте сайт с параметром <code>?auth=1</code>, иначе форма перенаправит на вход.
-    </p>
-  <% } %>
-
-  <form class="form" method="POST" action="/add<%= user.isAuthenticated ? '?auth=1' : '' %>">
+  <form class="form" method="POST" action="/add">
     <label for="title">Название *</label>
     <input type="text" id="title" name="title" value="<%= values.title || '' %>" required>
 

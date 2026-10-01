@@ -12,8 +12,8 @@
       <a href="/">✔ Трекер привычек</a>
     </div>
     <nav class="menu">
-      <a href="/">Список</a>
-      <a href="/add">Добавить</a>
+      <a href="/<%= user && user.isAuthenticated ? '?auth=1' : '' %>">Список</a>
+      <a href="/add<%= user && user.isAuthenticated ? '?auth=1' : '' %>">Добавить</a>
     </nav>
     <div class="user">
       <!-- Данные пользователя приходят из res.locals.user (middleware auth) -->
