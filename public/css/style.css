@@ -116,7 +116,7 @@ button, .btn {
   text-decoration: none;
 }
 button:hover, .btn:hover { background: #216a94; }
-.btn-delete { background: #e74c3c; }
+.btn-delete { background: #e74c3c; margin-top: 16px; }
 .btn-delete:hover { background: #c0392b; }
 
 .error { color: #c0392b; background: #fdecea; padding: 8px 12px; border-radius: 6px; margin-bottom: 10px; }

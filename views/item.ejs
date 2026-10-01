@@ -10,14 +10,8 @@
       <span class="tag">
         <%= habit.frequency === 'daily' ? 'ежедневно' : 'еженедельно' %>
       </span>
-      <span class="tag">приоритет:
-        <%
-          // Пример использования условных операторов в EJS.
-          let label = 'средний';
-          if (habit.priority === 'high') { label = 'высокий'; }
-          else if (habit.priority === 'low') { label = 'низкий'; }
-        %>
-        <%= label %>
+      <span class="tag">
+        приоритет: <%= habit.priority === 'high' ? 'высокий' : habit.priority === 'low' ? 'низкий' : 'средний' %>
       </span>
     </p>
 
@@ -37,7 +31,7 @@
       Создано: <%= habit.createdAt.toLocaleDateString('ru-RU') %>
     </p>
 
-    <form method="POST" action="/item/<%= habit.id %>/delete" style="margin-top: 16px;">
+    <form method="POST" action="/item/<%= habit.id %>/delete">
       <button type="submit" class="btn-delete">Удалить привычку</button>
     </form>
   </article>
