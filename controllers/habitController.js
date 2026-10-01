@@ -1,33 +1,39 @@
-const { habits, getNextId } = require('../data/habits');
+const pool = require('../data/db');
 
-function list(req, res) {
+async function list(req, res) {
   const category = req.query.category;
-  const filtered = category
-    ? habits.filter((h) => h.category === category)
-    : habits;
 
-  const categories = [...new Set(habits.map((h) => h.category))];
+  let result;
+  if (category) {
+    result = await pool.query('SELECT * FROM habits WHERE category = $1 ORDER BY id', [category]);
+  } else {
+    result = await pool.query('SELECT * FROM habits ORDER BY id');
+  }
+
+  const catResult = await pool.query('SELECT DISTINCT category FROM habits ORDER BY category');
+  const categories = catResult.rows.map((r) => r.category);
 
   res.render('index', {
     title: 'Мои привычки',
-    habits: filtered,
+    habits: result.rows,
     categories,
     activeCategory: category || ''
   });
 }
 
-function detail(req, res) {
+async function detail(req, res) {
   const id = parseInt(req.params.id, 10);
-  const habit = habits.find((h) => h.id === id);
+  const result = await pool.query('SELECT * FROM habits WHERE id = $1', [id]);
 
-  if (!habit) {
+  if (result.rows.length === 0) {
     return res.status(404).render('404', {
       title: 'Не найдено',
       url: req.originalUrl
     });
   }
 
-  const progress = Math.min(100, Math.round((habit.completedDays / habit.targetDays) * 100));
+  const habit = result.rows[0];
+  const progress = Math.min(100, Math.round((habit.completed_days / habit.target_days) * 100));
 
   res.render('item', { title: habit.title, habit, progress });
 }
@@ -36,7 +42,7 @@ function addForm(req, res) {
   res.render('add', { title: 'Добавить привычку', error: null, values: {} });
 }
 
-function create(req, res) {
+async function create(req, res) {
   const { title, description, category, frequency, targetDays, priority } = req.body;
 
   if (!title || !title.trim()) {
@@ -47,25 +53,18 @@ function create(req, res) {
     });
   }
 
-  habits.push({
-    id: getNextId(),
-    title: title.trim(),
-    description: (description || '').trim(),
-    category: category || 'Общее',
-    frequency: frequency || 'daily',
-    targetDays: parseInt(targetDays, 10) || 30,
-    completedDays: 0,
-    priority: priority || 'medium',
-    createdAt: new Date()
-  });
+  await pool.query(
+    `INSERT INTO habits (title, description, category, frequency, target_days, priority)
+     VALUES ($1, $2, $3, $4, $5, $6)`,
+    [title.trim(), (description || '').trim(), category || 'Общее', frequency || 'daily', parseInt(targetDays, 10) || 30, priority || 'medium']
+  );
 
   res.redirect('/');
 }
 
-function remove(req, res) {
+async function remove(req, res) {
   const id = parseInt(req.params.id, 10);
-  const idx = habits.findIndex((h) => h.id === id);
-  if (idx !== -1) habits.splice(idx, 1);
+  await pool.query('DELETE FROM habits WHERE id = $1', [id]);
   res.redirect('/');
 }
 

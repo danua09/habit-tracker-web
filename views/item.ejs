@@ -24,11 +24,11 @@
       </div>
     </div>
     <p class="progress-line">
-      Выполнено <%= habit.completedDays %> из <%= habit.targetDays %> дней.
+      Выполнено <%= habit.completed_days %> из <%= habit.target_days %> дней.
     </p>
 
     <p class="created">
-      Создано: <%= habit.createdAt.toLocaleDateString('ru-RU') %>
+      Создано: <%= new Date(habit.created_at).toLocaleDateString('ru-RU') %>
     </p>
 
     <form method="POST" action="/item/<%= habit.id %>/delete">
